@@ -17,8 +17,8 @@ RUN pkg update && \
     rust gmake cmake pkgconf \
     libffi webp libxslt libxml2 libjpeg-turbo libheif openjpeg \
     lcms2 freetype2 harfbuzz openldap26-client postgresql17-client openssl libuv \
-    node24 npm-node24 yarn-node24 git-lite jq ca_root_nss && \
-    pkg clean -ay
+    node24 npm-node24 corepack git-lite jq ca_root_nss && \
+    pkg clean -ay && rm -rf /var/cache/pkg/* /var/db/pkg/repos/*
 
 # Fetch latest version from GitHub API
 RUN MEALIE_VERSION=$(fetch -qo - https://api.github.com/repos/mealie-recipes/mealie/releases/latest | jq -r .tag_name) && \
@@ -42,12 +42,17 @@ RUN . /tmp/mealie_version && \
 
 WORKDIR /app
 
-# Build frontend, then clean up node_modules + yarn cache to free disk space
+# Build frontend with pnpm (Mealie 3.31+ migrated from yarn to pnpm; sass-embedded
+# has no FreeBSD binary so install pure-JS sass and strip transitive sass-embedded
+# so Vite falls back to sass, then clean caches to save space)
 RUN cd /app/frontend && \
-    sed -i '' 's/"sass-embedded":.*/"sass": "^1.85.0",/' package.json && \
-    sed -i '' 's/"vuetify": "[^"]*"/"vuetify": "4.1.11"/' package.json && \
-    yarn install && yarn generate && \
-    rm -rf node_modules .yarn /root/.cache/yarn /root/.npm /usr/local/share/.cache
+    jq '.devDependencies |= (del(."sass-embedded") + {"sass": "^1.85.1"})' package.json > package.json.tmp && \
+    mv package.json.tmp package.json && \
+    COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack enable && \
+    pnpm install --no-frozen-lockfile && \
+    rm -rf node_modules/.pnpm/sass-embedded* node_modules/.pnpm/*/node_modules/sass-embedded && \
+    pnpm generate && \
+    rm -rf node_modules /root/.local/share/pnpm /root/.cache /root/.npm /usr/local/share/.cache
 
 # Mealie 3.28+ requires Python 3.14, and FreeBSD packages py* modules only for
 # its default Python (3.12), so pip builds Mealie's pinned dependencies from
