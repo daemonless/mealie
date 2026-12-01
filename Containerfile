@@ -16,7 +16,7 @@ RUN pkg update && \
     python314 py314-sqlite3 \
     rust gmake cmake pkgconf \
     libffi webp libxslt libxml2 libjpeg-turbo libheif openjpeg \
-    lcms2 freetype2 harfbuzz openldap26-client postgresql17-client openssl libuv \
+    lcms2 freetype2 harfbuzz openldap26-client postgresql18-client openssl libuv \
     node24 npm-node24 corepack git-lite jq ca_root_nss && \
     pkg clean -ay && rm -rf /var/cache/pkg/* /var/db/pkg/repos/*
 
@@ -95,7 +95,7 @@ RUN mkdir -p /nltk_data && \
 ARG BASE_VERSION
 FROM ghcr.io/daemonless/base-exec:${BASE_VERSION}
 ARG FREEBSD_ARCH=amd64
-ARG PACKAGES="python314 py314-sqlite3 libffi webp tiff libxslt libxml2 libxcb libjpeg-turbo libheif libimagequant libavif openjpeg lcms2 freetype2 libraqm harfbuzz openldap26-client postgresql17-client openssl libuv ca_root_nss"
+ARG PACKAGES="python314 py314-sqlite3 libffi webp tiff libxslt libxml2 libxcb libjpeg-turbo libheif libimagequant libavif openjpeg lcms2 freetype2 libraqm harfbuzz openldap26-client postgresql18-client openssl libuv ca_root_nss"
 ARG UPSTREAM_URL="https://api.github.com/repos/mealie-recipes/mealie/releases/latest"
 ARG UPSTREAM_JQ=".tag_name"
 ARG HEALTHCHECK_ENDPOINT="http://localhost:9000/api/app/about"
