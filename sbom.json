@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-01T22:45:56Z",
+  "generated": "2026-12-02T21:32:05Z",
   "image": "mealie",
   "tags": {
     "latest": {
-      "app_version": "v3.31.0",
+      "app_version": "v3.32.0",
       "arch": "amd64",
-      "generated": "2026-12-01T22:44:09Z",
+      "generated": "2026-12-02T21:30:54Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1340,7 +1340,7 @@
           {
             "name": "Authlib",
             "purl": "",
-            "version": "1.9.5"
+            "version": "1.9.10"
           },
           {
             "name": "CacheControl",
@@ -1380,7 +1380,7 @@
           {
             "name": "PyYAML",
             "purl": "",
-            "version": "6.0.3"
+            "version": "6.0.4"
           },
           {
             "name": "RapidFuzz",
@@ -1390,7 +1390,7 @@
           {
             "name": "SQLAlchemy",
             "purl": "",
-            "version": "2.1.8"
+            "version": "2.1.9"
           },
           {
             "name": "alembic",
@@ -1415,7 +1415,7 @@
           {
             "name": "apprise",
             "purl": "",
-            "version": "2.1.0"
+            "version": "2.3.0"
           },
           {
             "name": "autocommand",
@@ -1465,7 +1465,7 @@
           {
             "name": "cryptography",
             "purl": "",
-            "version": "50.0.2"
+            "version": "51.0.0"
           },
           {
             "name": "curl_cffi",
@@ -1495,7 +1495,7 @@
           {
             "name": "fastapi",
             "purl": "",
-            "version": "0.162.2"
+            "version": "0.165.0"
           },
           {
             "name": "flexcache",
@@ -1560,7 +1560,7 @@
           {
             "name": "httpx",
             "purl": "",
-            "version": "0.28.1"
+            "version": "0.29.0"
           },
           {
             "name": "httpx-curl-cffi",
@@ -1585,7 +1585,7 @@
           {
             "name": "ingredient_parser_nlp",
             "purl": "",
-            "version": "2.9.2"
+            "version": "2.10.0"
           },
           {
             "name": "isodate",
@@ -1635,7 +1635,7 @@
           {
             "name": "lxml",
             "purl": "",
-            "version": "6.1.3"
+            "version": "6.2.0"
           },
           {
             "name": "lxml_html_clean",
@@ -1645,7 +1645,7 @@
           {
             "name": "mealie",
             "purl": "",
-            "version": "3.31.0"
+            "version": "3.32.0"
           },
           {
             "name": "mf2py",
@@ -1678,9 +1678,14 @@
             "version": "4.0.1"
           },
           {
+            "name": "odfpy",
+            "purl": "",
+            "version": "1.4.1"
+          },
+          {
             "name": "openai",
             "purl": "",
-            "version": "3.46.0"
+            "version": "3.60.0"
           },
           {
             "name": "opentelemetry-api",
@@ -1745,17 +1750,17 @@
           {
             "name": "pydantic",
             "purl": "",
-            "version": "2.14.3"
+            "version": "2.14.4"
           },
           {
             "name": "pydantic-settings",
             "purl": "",
-            "version": "2.16.2"
+            "version": "2.16.3"
           },
           {
             "name": "pydantic_core",
             "purl": "",
-            "version": "2.50.4"
+            "version": "2.50.5"
           },
           {
             "name": "pygments",
@@ -1773,6 +1778,11 @@
             "version": "3.3.3"
           },
           {
+            "name": "pypdf",
+            "purl": "",
+            "version": "7.2.0"
+          },
+          {
             "name": "pyproject-hooks",
             "purl": "",
             "version": "1.3.3"
@@ -1788,6 +1798,11 @@
             "version": "4.0.0"
           },
           {
+            "name": "python-docx",
+            "purl": "",
+            "version": "1.2.0"
+          },
+          {
             "name": "python-dotenv",
             "purl": "",
             "version": "1.2.4"
@@ -1800,12 +1815,12 @@
           {
             "name": "python-multipart",
             "purl": "",
-            "version": "0.0.33"
+            "version": "0.0.34"
           },
           {
             "name": "python-slugify",
             "purl": "",
-            "version": "9.1.3"
+            "version": "9.2.0"
           },
           {
             "name": "rdflib",
@@ -1815,7 +1830,7 @@
           {
             "name": "recipe_scrapers",
             "purl": "",
-            "version": "15.13.0"
+            "version": "15.14.0"
           },
           {
             "name": "regex",
@@ -1871,6 +1886,11 @@
             "name": "starlette",
             "purl": "",
             "version": "1.10.0"
+          },
+          {
+            "name": "striprtf",
+            "purl": "",
+            "version": "0.0.35"
           },
           {
             "name": "text-unidecode",
@@ -1955,7 +1975,7 @@
           {
             "name": "yt-dlp",
             "purl": "",
-            "version": "2026.10.26"
+            "version": "2026.11.23"
           },
           {
             "name": "zipp",
@@ -1974,10 +1994,10 @@
         "java": 0,
         "node": 0,
         "php": 0,
-        "python": 125,
+        "python": 129,
         "ruby": 0,
         "rust": 0,
-        "total": 309
+        "total": 313
       }
     }
   }

@@ -18,12 +18,24 @@ Intuitive self-hosted recipe management app designed to be the best recipe manag
 | **Source** | [https://github.com/mealie-recipes/mealie](https://github.com/mealie-recipes/mealie) |
 | **Website** | [https://mealie.io/](https://mealie.io/) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
+## Migrating from Linux
+
+**SQLite:** No issues, just copy your data.
+
+**PostgreSQL:** You cannot copy the postgres data directory between Linux and FreeBSD due to locale incompatibilities. Use `pg_dump`/`pg_restore` instead:
+
+```bash
+# On Linux
+podman exec mealie-postgres pg_dump -U mealie mealie > mealie.sql
+
+# On FreeBSD (start fresh postgres first, then restore)
+cat mealie.sql | podman exec -i mealie-postgres psql -U mealie -d mealie
+```
+
+See [daemonless/postgres README](https://github.com/daemonless/postgres#migrating-from-linux) for details.
 
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -435,6 +447,14 @@ OPTION from=ghcr.io/daemonless/mealie:${tag}
 ```
 
 Save the files above, then run `appjail-director up`.
+
+### Fjord
+
+Install and manage **Mealie** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install mealie
+```
 Open `http://<server>:9000` from another machine (the server's own browser can't use a published port).
 
 ## Parameters
@@ -466,22 +486,10 @@ Open `http://<server>:9000` from another machine (the server's own browser can't
 |------|----------|-------------|
 | `9000` | TCP | Web UI |
 
-## Migrating from Linux
-
-**SQLite:** No issues, just copy your data.
-
-**PostgreSQL:** You cannot copy the postgres data directory between Linux and FreeBSD due to locale incompatibilities. Use `pg_dump`/`pg_restore` instead:
-
-```bash
-# On Linux
-podman exec mealie-postgres pg_dump -U mealie mealie > mealie.sql
-
-# On FreeBSD (start fresh postgres first, then restore)
-cat mealie.sql | podman exec -i mealie-postgres psql -U mealie -d mealie
-```
-
-See [daemonless/postgres README](https://github.com/daemonless/postgres#migrating-from-linux) for details.
-
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
