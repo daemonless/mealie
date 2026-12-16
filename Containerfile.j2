@@ -50,36 +50,16 @@ RUN cd /app/frontend && \
 
 # Mealie 3.28+ requires Python 3.14, and FreeBSD packages py* modules only for
 # its default Python (3.12), so pip builds Mealie's pinned dependencies from
-# source (orjson, pydantic-core, bcrypt, jiter, watchfiles need Rust). Two are
-# handled separately: pillow-heif >= 1.5 needs libheif >= 1.23.1 and FreeBSD
-# has 1.22.2, so it is held at 1.4.0 (the FreeBSD port's version), and
-# httpx-curl-cffi needs the patched curl_cffi built below. The pgsql extra's
-# psycopg2-binary has no FreeBSD wheel, so its pin installs as plain psycopg2.
-ARG PILLOW_HEIF_VERSION=1.4.0
+# source (orjson, pydantic-core, bcrypt, jiter, watchfiles need Rust). The pgsql
+# extra's psycopg2-binary has no FreeBSD wheel, so its pin installs as plain
+# psycopg2.
 RUN python3.14 -m venv /opt/mealie && \
-    /opt/mealie/bin/pip install --no-cache-dir --upgrade pip setuptools wheel && \
-    /opt/mealie/bin/python -c "import tomllib; p = tomllib.load(open('/app/pyproject.toml', 'rb'))['project']; deps = [d for d in p['dependencies'] if not d.lower().startswith(('pillow-heif', 'httpx-curl-cffi'))]; deps += [d.replace('psycopg2-binary', 'psycopg2') for d in p['optional-dependencies']['pgsql']]; print('\\n'.join(deps))" > /tmp/requirements.txt && \
+    /opt/mealie/bin/pip install --no-cache-dir --upgrade pip setuptools wheel cffi && \
+    /opt/mealie/bin/python -c "import tomllib; p = tomllib.load(open('/app/pyproject.toml', 'rb'))['project']; deps = list(p['dependencies']); deps += [d.replace('psycopg2-binary', 'psycopg2') for d in p['optional-dependencies']['pgsql']]; print('\\n'.join(deps))" > /tmp/requirements.txt && \
     cat /tmp/requirements.txt && \
-    /opt/mealie/bin/pip install --no-cache-dir -r /tmp/requirements.txt \
-      pillow-heif==${PILLOW_HEIF_VERSION} && \
+    /opt/mealie/bin/pip install --no-cache-dir -r /tmp/requirements.txt && \
     /opt/mealie/bin/pip install --no-deps --no-cache-dir /app && \
     rm -rf /tmp/requirements.txt /root/.cargo /root/.cache
-
-# curl_cffi (mealie.pkgs.safehttp) publishes no FreeBSD wheel, but upstream does
-# ship a FreeBSD libcurl-impersonate, so the sdist builds once the patch adds the
-# libs.json row and the libc++ link flag. Version-pinned so an upstream reshuffle
-# fails the build instead of silently dropping impersonation.
-ARG CURL_CFFI_VERSION=0.16.3
-COPY patches/ /tmp/patches/
-RUN fetch -qo /tmp/curl_cffi.tar.gz \
-      "https://files.pythonhosted.org/packages/source/c/curl_cffi/curl_cffi-${CURL_CFFI_VERSION}.tar.gz" && \
-    tar -C /tmp -xzf /tmp/curl_cffi.tar.gz && \
-    cd /tmp/curl_cffi-${CURL_CFFI_VERSION} && \
-    patch -p1 < /tmp/patches/curl_cffi-${CURL_CFFI_VERSION}-freebsd.patch && \
-    /opt/mealie/bin/pip install --no-cache-dir --upgrade cffi setuptools wheel && \
-    /opt/mealie/bin/pip install --no-cache-dir --no-build-isolation . && \
-    /opt/mealie/bin/pip install --no-cache-dir httpx-curl-cffi==0.1.5 && \
-    cd / && rm -rf /tmp/curl_cffi* /tmp/patches
 
 # Download NLTK data
 RUN mkdir -p /nltk_data && \
