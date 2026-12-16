@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-12T18:27:44Z",
+  "generated": "2026-12-16T17:06:05Z",
   "image": "mealie",
   "tags": {
     "latest": {
       "app_version": "v3.33.0",
       "arch": "amd64",
-      "generated": "2026-12-12T18:26:27Z",
+      "generated": "2026-12-16T17:04:37Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -423,7 +423,7 @@
               "GPLv3+"
             ],
             "name": "glslang",
-            "version": "16.7.0"
+            "version": "16.7.0_1"
           },
           {
             "licenses": [
@@ -465,11 +465,10 @@
           },
           {
             "licenses": [
-              "MIT",
-              "GPLv2+"
+              "GPL-2.0-or-later"
             ],
             "name": "hwdata",
-            "version": "0.413,1"
+            "version": "0.414,1"
           },
           {
             "licenses": [
@@ -514,7 +513,7 @@
               "LGPL20+"
             ],
             "name": "lame",
-            "version": "4.0_1"
+            "version": "4.1"
           },
           {
             "licenses": [
@@ -528,7 +527,7 @@
               "APACHE20"
             ],
             "name": "lerc",
-            "version": "4.3.0"
+            "version": "4.3.1"
           },
           {
             "licenses": [
@@ -718,7 +717,7 @@
               "LGPL21+"
             ],
             "name": "libgcrypt",
-            "version": "1.12.4_1"
+            "version": "1.12.5"
           },
           {
             "licenses": [
@@ -937,7 +936,7 @@
               "MIT"
             ],
             "name": "libxkbcommon",
-            "version": "1.13.2_1"
+            "version": "1.13.3"
           },
           {
             "licenses": [
@@ -998,7 +997,7 @@
               "MIT"
             ],
             "name": "mesa-libs",
-            "version": "26.2.2_1"
+            "version": "26.2.2_2"
           },
           {
             "licenses": [
@@ -1090,7 +1089,7 @@
               "APACHE20"
             ],
             "name": "openssl",
-            "version": "3.5.10,1"
+            "version": "3.5.10_1,1"
           },
           {
             "licenses": [
@@ -1111,7 +1110,7 @@
               "LGPL21+"
             ],
             "name": "pango",
-            "version": "1.58.2_1"
+            "version": "1.59.0"
           },
           {
             "licenses": [
@@ -1183,7 +1182,7 @@
               "APACHE20"
             ],
             "name": "py312-packaging",
-            "version": "26.3"
+            "version": "26.4"
           },
           {
             "licenses": [
@@ -1225,7 +1224,7 @@
               "APACHE20"
             ],
             "name": "shaderc",
-            "version": "2026.4_2"
+            "version": "2026.5"
           },
           {
             "licenses": [
@@ -1246,14 +1245,14 @@
               "APACHE20"
             ],
             "name": "spirv-tools",
-            "version": "2026.4"
+            "version": "2026.5"
           },
           {
             "licenses": [
               "PD"
             ],
             "name": "sqlite3",
-            "version": "3.54.1_1,1"
+            "version": "3.55.0,1"
           },
           {
             "licenses": [
@@ -1340,7 +1339,7 @@
               "GPLv2"
             ],
             "name": "zstd",
-            "version": "1.6.0"
+            "version": "1.6.0_1"
           }
         ],
         "go": [],
@@ -1449,6 +1448,11 @@
             "version": "4.15.0"
           },
           {
+            "name": "brotli",
+            "purl": "",
+            "version": "1.2.1"
+          },
+          {
             "name": "certifi",
             "purl": "",
             "version": "2026.10.23"
@@ -1481,7 +1485,7 @@
           {
             "name": "curl_cffi",
             "purl": "",
-            "version": "0.16.3"
+            "version": "0.17.0"
           },
           {
             "name": "defusedxml",
@@ -1576,7 +1580,7 @@
           {
             "name": "httpx-curl-cffi",
             "purl": "",
-            "version": "0.1.5"
+            "version": "0.1.7"
           },
           {
             "name": "httpx2",
@@ -1736,7 +1740,7 @@
           {
             "name": "pillow_heif",
             "purl": "",
-            "version": "1.4.0"
+            "version": "1.9.0"
           },
           {
             "name": "pip",
@@ -1796,7 +1800,7 @@
           {
             "name": "pyparsing",
             "purl": "",
-            "version": "3.3.3"
+            "version": "3.3.4"
           },
           {
             "name": "pypdf",
@@ -1896,7 +1900,7 @@
           {
             "name": "soupsieve",
             "purl": "",
-            "version": "4.1.4"
+            "version": "4.1.5"
           },
           {
             "name": "sqlite3",
@@ -1931,7 +1935,7 @@
           {
             "name": "tqdm",
             "purl": "",
-            "version": "4.70.1"
+            "version": "4.70.2"
           },
           {
             "name": "truststore",
@@ -2002,6 +2006,11 @@
             "name": "zipp",
             "purl": "",
             "version": "3.23.0"
+          },
+          {
+            "name": "zstandard",
+            "purl": "",
+            "version": "0.26.0"
           }
         ],
         "ruby": [],
@@ -2015,10 +2024,10 @@
         "java": 0,
         "node": 0,
         "php": 0,
-        "python": 131,
+        "python": 133,
         "ruby": 0,
         "rust": 0,
-        "total": 316
+        "total": 318
       }
     }
   }
