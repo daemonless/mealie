@@ -4,7 +4,7 @@
 # Source: Containerfile.j2
 # --------------------------------------------------------------------------
 
-ARG BASE_VERSION=15.1-latest
+ARG BASE_VERSION=15-latest
 FROM ghcr.io/daemonless/base-exec:${BASE_VERSION} AS builder
 
 # Install build dependencies
@@ -21,7 +21,8 @@ RUN pkg update && \
     pkg clean -ay && rm -rf /var/cache/pkg/* /var/db/pkg/repos/*
 
 # Fetch latest version from GitHub API
-RUN MEALIE_VERSION=$(fetch -qo - https://api.github.com/repos/mealie-recipes/mealie/releases/latest | jq -r .tag_name) && \
+RUN --mount=type=secret,id=github_token \
+    MEALIE_VERSION=$(daemonless fetch --jq .tag_name https://api.github.com/repos/mealie-recipes/mealie/releases/latest) && \
     echo "MEALIE_VERSION=${MEALIE_VERSION}" > /tmp/mealie_version && \
     echo "Building Mealie ${MEALIE_VERSION}"
 
@@ -91,7 +92,7 @@ LABEL org.opencontainers.image.title="Mealie" \
       org.opencontainers.image.licenses="AGPL-3.0-only" \
       org.opencontainers.image.vendor="daemonless" \
       org.opencontainers.image.authors="daemonless" \
-      io.daemonless.category="Utilities" \
+      io.daemonless.category="Productivity & Docs" \
       io.daemonless.port="9000" \
       io.daemonless.volumes="/config" \
       io.daemonless.arch="${FREEBSD_ARCH}" \
