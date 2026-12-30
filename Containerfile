@@ -21,7 +21,8 @@ RUN pkg update && \
     pkg clean -ay && rm -rf /var/cache/pkg/* /var/db/pkg/repos/*
 
 # Fetch latest version from GitHub API
-RUN MEALIE_VERSION=$(fetch -qo - https://api.github.com/repos/mealie-recipes/mealie/releases/latest | jq -r .tag_name) && \
+RUN --mount=type=secret,id=github_token \
+    MEALIE_VERSION=$(daemonless fetch --jq .tag_name https://api.github.com/repos/mealie-recipes/mealie/releases/latest) && \
     echo "MEALIE_VERSION=${MEALIE_VERSION}" > /tmp/mealie_version && \
     echo "Building Mealie ${MEALIE_VERSION}"
 
