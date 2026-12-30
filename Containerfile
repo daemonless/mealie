@@ -4,7 +4,7 @@
 # Source: Containerfile.j2
 # --------------------------------------------------------------------------
 
-ARG BASE_VERSION=15.1-latest
+ARG BASE_VERSION=15-latest
 FROM ghcr.io/daemonless/base-exec:${BASE_VERSION} AS builder
 
 # Install build dependencies
@@ -91,7 +91,7 @@ LABEL org.opencontainers.image.title="Mealie" \
       org.opencontainers.image.licenses="AGPL-3.0-only" \
       org.opencontainers.image.vendor="daemonless" \
       org.opencontainers.image.authors="daemonless" \
-      io.daemonless.category="Utilities" \
+      io.daemonless.category="Productivity & Docs" \
       io.daemonless.port="9000" \
       io.daemonless.volumes="/config" \
       io.daemonless.arch="${FREEBSD_ARCH}" \

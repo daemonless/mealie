@@ -3,7 +3,7 @@ name: mealie
 x-daemonless:
   title: "Mealie"
   icon: ":material-food:"
-  category: "Utilities"
+  category: "Productivity & Docs"
   description: "Intuitive self-hosted recipe management app designed to be the best recipe management experience on the web."
   upstream_url: "https://github.com/mealie-recipes/mealie"
   web_url: "https://mealie.io/"
